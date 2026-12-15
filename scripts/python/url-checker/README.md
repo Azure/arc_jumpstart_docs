@@ -38,16 +38,16 @@ This tool checks for broken URLs in all Markdown files within the repository. It
   - `colorama` - For colored terminal output
   - `tqdm` - For progress bars (optional)
 
-Install dependencies with:
+Install dependencies through the public Azure SDK Azure Artifacts feed (no authentication required):
 
 ```bash
-pip install requests colorama tqdm
+python -m pip install --index-url https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-python/pypi/simple/ requests colorama tqdm
 ```
 
 Or using the requirements file:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install --index-url https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-python/pypi/simple/ -r requirements.txt
 ```
 
 ## 🐍 Python 3 Installation
