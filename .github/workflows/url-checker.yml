@@ -33,9 +33,14 @@ jobs:
         python-version: '3.x'
 
     - name: Install dependencies
+      env:
+        PIP_CONFIG_FILE: /dev/null
+        PIP_INDEX_URL: https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-python/pypi/simple/
+        PIP_EXTRA_INDEX_URL: ''
+        PIP_DISABLE_PIP_VERSION_CHECK: '1'
       run: |
-        python -m pip install --upgrade pip
-        pip install requests colorama
+        python -m pip install --index-url "$PIP_INDEX_URL" --upgrade pip
+        python -m pip install --index-url "$PIP_INDEX_URL" requests colorama
 
     - name: Enable Color Output
       run: echo "FORCE_COLOR=1" >> $GITHUB_ENV
